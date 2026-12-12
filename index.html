@@ -4,11 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Marcellus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1> Project Marcellus
+    <nav aria-label="Portfolio">
+        <a href="index.html">Command Center</a>
+        <a href="projects.html">Projects</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="connect.html">Connect With Me</a>
+    </nav>
+    <main>
+    <header id="command-center"class="welcome-panel">
+    <h1> Project Marcellus</h1>
     <p> An ongoing experiment.</p>
-    </h1>
-    
+    </header>
+    <div class="dashboard-grid">
+    <section class="intro-panel">
+        <h2> About Me</h2>
+        <p> I'm Sixx Maxwell, a computer science student exploring software engineering, robotics, and embedded systems.</p>
+    </section>
+    <section class="focus-panel">
+        <h2>Current Focus</h2>
+        <ul>
+            <li>C++ Programming</li>
+            <li>Data Structures</li>
+            <li>Calculus I</li>
+            <li>Web Development</li>
+        </ul>
+    </section>
+    <section class="projects-panel" id="projects">
+        <h2>Featured Projects</h2>
+        <article>
+            <h3>Arcstone</h3>
+            <p> A C++ order matching engine that simulates a miniature trading exchange using price-time priority and partial order fulfillment.</p>
+        <a href="https://github.com/SixxMAxwell" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+    </section>
+  </div>
+    </main>
 </body>
 </html>
