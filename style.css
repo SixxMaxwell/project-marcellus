@@ -25,6 +25,14 @@ body {
     line-height: 1.6;
 }
 
+.brand-logo {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
 h1 {
     color: var(--gold-primary);
 }
@@ -32,7 +40,7 @@ h1 {
 .welcome-panel {
     background-color: var(--bg-panel);
     background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 2rem 2rem;
     border: 1px solid var(--gold-muted);
     padding: 2rem;
@@ -43,12 +51,10 @@ h1 {
     font-size: 3.5rem;
     text-transform: uppercase;
     text-shadow: 0 0 12px rgba(225, 191, 96, 0.3);
-    background-image: linear-gradient(
-        180deg,
-        var(--gold-light),
-        var(--gold-primary),
-        var(--gold-muted)
-    );
+    background-image: linear-gradient(180deg,
+            var(--gold-light),
+            var(--gold-primary),
+            var(--gold-muted));
     background-clip: text;
     color: transparent;
 }
@@ -59,6 +65,7 @@ nav {
     padding: 1rem;
     align-self: start;
 }
+
 nav a {
     display: block;
     color: var(--accent-cyan);
@@ -68,10 +75,12 @@ nav a {
     transition: all 0.3s ease;
 }
 
-nav a:hover {
-    background-color: var(--border-blue);
+nav a:hover,
+nav a:focus-visible {
+    background-color: rgba(75, 224, 244, 0.15);
     color: var(--gold-light);
-    border-left-color: var(--gold-light);
+    border-left-color: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
 }
 
 .dashboard-grid {
@@ -81,7 +90,9 @@ nav a:hover {
     margin-top: 1.5rem;
 }
 
-.intro-panel, .focus-panel, .projects-panel {
+.intro-panel,
+.focus-panel,
+.projects-panel {
     background-color: var(--bg-panel);
     border: 1px solid var(--gold-muted);
     padding: 1.5rem;
@@ -98,7 +109,7 @@ h1 {
     letter-spacing: 0.15rem;
 }
 
-h2{
+h2 {
     font-family: 'Orbitron', sans-serif;
     font-weight: 600;
     letter-spacing: 0.08rem;
@@ -108,8 +119,8 @@ h2{
     margin-top: 0;
 }
 
-.intro-panel::before, 
-.focus-panel::before, 
+.intro-panel::before,
+.focus-panel::before,
 .projects-panel::before {
     content: "";
     position: absolute;
@@ -122,8 +133,8 @@ h2{
     filter: drop-shadow(0 0 6px var(--accent-cyan));
 }
 
-.intro-panel::after, 
-.focus-panel::after, 
+.intro-panel::after,
+.focus-panel::after,
 .projects-panel::after {
     content: "";
     position: absolute;
@@ -134,4 +145,98 @@ h2{
     border-bottom: 3px solid var(--accent-purple);
     border-right: 3px solid var(--accent-purple);
     filter: drop-shadow(0 0 6px var(--accent-purple));
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+    background-color: var(--accent-cyan);
+    color: var(--bg-primary);
+    box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background-color: var(--accent-cyan);
+    color: var(--bg-primary);
+    border: 1px solid var(--gold-muted);
+    padding: 0.75rem;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+main a {
+    color: var(--accent-cyan);
+}
+
+main a:hover,
+main a:focus-visible {
+    color: var(--gold-light);
+}
+
+.site-footer {
+    grid-column: 1 / -1;
+    background-color: var(--bg-panel);
+    border-top: 1px solid var(--gold-muted);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.site-footer p {
+    margin: 0.25rem 0;
+}
+
+main {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    nav {
+        position: static;
+        width: auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel {
+        padding: 1rem;
+    }
+
+    .welcome-panel h1 {
+        font-size: 2rem;
+    }
+
+    .brand-logo {
+        width: 240px;
+    }
+
+    .site-footer {
+        margin-top: 0;
+    }
 }
